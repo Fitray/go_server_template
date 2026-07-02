@@ -1,22 +1,22 @@
 package http_server
 
 import (
-	"github.com/Fitray/go_server_template/internal/service"
+	example_handler "github.com/Fitray/go_server_template/internal/modules/example/handler"
 	"github.com/gin-gonic/gin"
 )
 
 type HttpServer struct {
-	Server  *gin.Engine
-	Service *service.Service
+	Server         *gin.Engine
+	ExampleHandler *example_handler.ExampleHandler
 }
 
 func NewHttpServer(
-	service *service.Service,
+	exampleHandler *example_handler.ExampleHandler,
 ) *HttpServer {
 	engine := gin.Default()
 	server := &HttpServer{
-		Server:  engine,
-		Service: service,
+		Server:         engine,
+		ExampleHandler: exampleHandler,
 	}
 	server.registerRoutes()
 	return server

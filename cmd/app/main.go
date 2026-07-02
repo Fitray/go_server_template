@@ -1,12 +1,21 @@
 package main
 
 import (
+	"github.com/Fitray/go_server_template/internal/config"
+	example_module "github.com/Fitray/go_server_template/internal/modules/example"
 	http_server "github.com/Fitray/go_server_template/internal/server/http"
-	"github.com/Fitray/go_server_template/internal/service"
 )
 
 func main() {
-	service := service.NewService()
-	server := http_server.NewHttpServer(service)
-	server.Run()
+	storageConfig, err := config.NewStorageConfig()
+	if err != nil {
+		panic(err)
+	}
+
+	exampleHandler := example_module.NewExampleModule(storageConfig)
+
+	httpServer := http_server.NewHttpServer(
+		exampleHandler,
+	)
+	httpServer.Run()
 }
