@@ -1,21 +1,17 @@
 package example_service
 
 type ExampleService struct {
-	exapmleRepository ExampleRepository
+	exampleStorage ExampleStorage
 }
 
-type ExampleRepository interface {
+type ExampleStorage interface {
 	GetHTMLPath() (string, error)
 }
 
 func NewExampleService(
-	exampleRepository ExampleRepository,
+	exampleStorage ExampleStorage,
 ) *ExampleService {
 	return &ExampleService{
-		exapmleRepository: exampleRepository,
+		exampleStorage: exampleStorage,
 	}
-}
-
-func (s *ExampleService) GetHTMLPath() (string, error) {
-	return s.exapmleRepository.GetHTMLPath()
 }

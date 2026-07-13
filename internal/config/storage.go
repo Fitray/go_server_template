@@ -2,14 +2,14 @@ package config
 
 import "github.com/kelseyhightower/envconfig"
 
-type StorageConfig struct {
-	ProjectRootPath string `envconfig:"PROJECT_ROOT" required:"true"`
+type ProjectConfig struct {
+	ProjectRootPath string `envconfig:"ROOT" required:"true"`
 }
 
-func NewStorageConfig() (StorageConfig, error) {
-	var storageConfig StorageConfig
-	if err := envconfig.Process("PROJECT", &storageConfig); err != nil {
-		return StorageConfig{}, err
+func NewProjectConfig() (ProjectConfig, error) {
+	var projectConfig ProjectConfig
+	if err := envconfig.Process("PROJECT", &projectConfig); err != nil {
+		return ProjectConfig{}, err
 	}
-	return storageConfig, nil
+	return projectConfig, nil
 }
