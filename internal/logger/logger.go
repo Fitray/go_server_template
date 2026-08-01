@@ -18,7 +18,7 @@ type Logger struct {
 
 func NewLogger(
 	loggerConfig config.LoggerConfig,
-	projectConfig config.ProjectConfig,
+	rootPath string,
 ) (*Logger, error) {
 	level := zap.NewAtomicLevel()
 	if err := level.UnmarshalText([]byte(loggerConfig.Level)); err != nil {
@@ -29,7 +29,7 @@ func NewLogger(
 
 	if loggerConfig.Folder != "" {
 		path := filepath.Join(
-			projectConfig.ProjectRootPath,
+			rootPath,
 			loggerConfig.Folder,
 		)
 
@@ -99,7 +99,7 @@ func NewLogger(
 	}, nil
 }
 
-func (l *Logger) Zap() *zap.Logger {
+func (l *Logger) Logger() *zap.Logger {
 	return l.logger
 }
 

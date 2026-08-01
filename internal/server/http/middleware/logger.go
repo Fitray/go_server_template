@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -19,11 +20,14 @@ func Logger(log *zap.Logger) gin.HandlerFunc {
 
 		duration := time.Since(start)
 
+		reqId := c.GetString(RequestConst)
+
 		fields := []zap.Field{
 			zap.String("method", c.Request.Method),
 			zap.String("path", c.Request.URL.Path),
 			zap.Int("status", c.Writer.Status()),
 			zap.Duration("duration", duration),
+			zap.String("request-id", reqId),
 		}
 
 		for _, err := range c.Errors {
@@ -43,4 +47,16 @@ func Logger(log *zap.Logger) gin.HandlerFunc {
 			log.Info("request", fields...)
 		}
 	}
+}
+
+func GetLogger(c *gin.Context) (*zap.Logger, error) {
+	val, ok := c.Get(LoggerKey)
+	if !ok {
+		return nil, fmt.Errorf("failed to get logger")
+	}
+	logger, ok := val.(*zap.Logger)
+	if !ok {
+		return nil, fmt.Errorf("invalid logger")
+	}
+	return logger, nil
 }

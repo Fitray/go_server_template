@@ -1,17 +1,28 @@
 package example_module
 
 import (
-	"github.com/Fitray/go_server_template/internal/config"
 	example_handler "github.com/Fitray/go_server_template/internal/modules/example/handler"
+	example_postgres "github.com/Fitray/go_server_template/internal/modules/example/repository/postgres"
+	example_redis "github.com/Fitray/go_server_template/internal/modules/example/repository/redis"
 	example_storage "github.com/Fitray/go_server_template/internal/modules/example/repository/storage"
 	example_service "github.com/Fitray/go_server_template/internal/modules/example/service"
+	"github.com/Fitray/go_server_template/internal/postgres"
+	"github.com/Fitray/go_server_template/internal/redis"
 )
 
 func NewExampleModule(
-	projectConfig config.ProjectConfig,
+	rootPath string,
+	pool postgres.Pool,
+	redis redis.Redis,
 ) *example_handler.ExampleHandler {
-	exampleRepo := example_storage.NewExampleStorage(projectConfig)
-	exampleService := example_service.NewExampleService(exampleRepo)
+	exampleRepo := example_storage.NewExampleStorage(rootPath)
+	examplePostgres := example_postgres.NewExamplePostgres(pool)
+	exampleRedis := example_redis.NewExampleRedis(redis)
+	exampleService := example_service.NewExampleService(
+		exampleRepo,
+		examplePostgres,
+		exampleRedis,
+	)
 	exampleHandler := example_handler.NewExampleHandler(exampleService)
 	return exampleHandler
 }

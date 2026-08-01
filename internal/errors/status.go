@@ -57,4 +57,9 @@ var (
 		Name:       "gateway_timeout",
 		HTTPStatus: http.StatusGatewayTimeout,
 	}
+
+	PayloadTooLarge = Code{
+		Name:       "payload_too_large",
+		HTTPStatus: http.StatusRequestEntityTooLarge,
+	}
 )

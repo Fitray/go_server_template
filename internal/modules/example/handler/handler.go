@@ -1,11 +1,13 @@
 package example_handler
 
+import "context"
+
 type ExampleHandler struct {
 	ExampleService ExampleService
 }
 
 type ExampleService interface {
-	GetHTMLPath() (string, error)
+	GetHTMLPath(ctx context.Context) (string, error)
 }
 
 func NewExampleHandler(

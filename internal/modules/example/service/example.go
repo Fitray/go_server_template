@@ -1,5 +1,9 @@
 package example_service
 
-func (s *ExampleService) GetHTMLPath() (string, error) {
-	return s.exampleStorage.GetHTMLPath()
+import (
+	"context"
+)
+
+func (s *ExampleService) GetHTMLPath(ctx context.Context) (string, error) {
+	return s.exampleStorage.GetHTMLPath(ctx)
 }

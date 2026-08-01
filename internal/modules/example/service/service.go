@@ -1,17 +1,28 @@
 package example_service
 
+import "context"
+
 type ExampleService struct {
-	exampleStorage ExampleStorage
+	exampleStorage  ExampleStorage
+	examplePostgres ExamplePostgres
+	exampleRedis    ExampleRedis
 }
 
 type ExampleStorage interface {
-	GetHTMLPath() (string, error)
+	GetHTMLPath(ctx context.Context) (string, error)
 }
+
+type ExamplePostgres interface{}
+type ExampleRedis interface{}
 
 func NewExampleService(
 	exampleStorage ExampleStorage,
+	examplePostgres ExamplePostgres,
+	exampleRedis ExampleRedis,
 ) *ExampleService {
 	return &ExampleService{
-		exampleStorage: exampleStorage,
+		exampleStorage:  exampleStorage,
+		examplePostgres: examplePostgres,
+		exampleRedis:    exampleRedis,
 	}
 }

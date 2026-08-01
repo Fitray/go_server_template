@@ -1,15 +1,16 @@
 package example_storage
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 
 	app_errors "github.com/Fitray/go_server_template/internal/errors"
 )
 
-func (r *ExampleStorage) GetHTMLPath() (string, error) {
+func (r *ExampleStorage) GetHTMLPath(ctx context.Context) (string, error) {
 	filePath := filepath.Join(
-		r.projectConfig.ProjectRootPath,
+		r.rootPath,
 		"/web/static/example.html",
 	)
 

@@ -1,6 +1,9 @@
 package app_errors
 
-import "net/http"
+import (
+	"errors"
+	"net/http"
+)
 
 type AppError struct {
 	Code    Code
@@ -9,6 +12,10 @@ type AppError struct {
 }
 
 func (e *AppError) Error() string {
+	return e.Err.Error()
+}
+
+func (e *AppError) GetMessage() string {
 	if e.Message == "" && e.Err != nil {
 		return e.Err.Error()
 	}
@@ -28,6 +35,32 @@ func (e *AppError) GetStatusCode() int {
 
 func (e *AppError) GetCodeName() string {
 	return e.Code.Name
+}
+
+func FromError(err error) AppError {
+	var (
+		appErr      *AppError
+		maxBytesErr *http.MaxBytesError
+	)
+
+	switch {
+	case errors.As(err, &maxBytesErr):
+		err = NewError(
+			PayloadTooLarge,
+			"request body exceeds the maximum allowed size",
+			err,
+		)
+	}
+
+	if !errors.As(err, &appErr) {
+		return AppError{
+			Code:    InternalServerErr,
+			Message: "internal server error",
+			Err:     err,
+		}
+	}
+
+	return *appErr
 }
 
 func NewError(code Code, message string, err error) error {

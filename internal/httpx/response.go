@@ -1,7 +1,6 @@
 package httpx
 
 import (
-	"errors"
 	"net/http"
 
 	app_errors "github.com/Fitray/go_server_template/internal/errors"
@@ -11,17 +10,20 @@ import (
 func ErrorResponse(c *gin.Context, err error) {
 	c.Error(err)
 
-	var appErr *app_errors.AppError
-	if errors.As(err, &appErr) {
-		c.JSON(appErr.GetStatusCode(), gin.H{
-			"code":    appErr.GetCodeName(),
-			"message": appErr.Error(),
-		})
-		return
-	}
+	appErr := app_errors.FromError(err)
 
-	c.JSON(http.StatusInternalServerError, gin.H{
-		"code":    app_errors.InternalServerErr.Name,
-		"message": err.Error(),
+	c.JSON(appErr.GetStatusCode(), gin.H{
+		"code":    appErr.GetCodeName(),
+		"message": appErr.GetMessage(),
 	})
+}
+
+func PanicResponse(c *gin.Context, err error) {
+	c.AbortWithStatusJSON(
+		http.StatusInternalServerError,
+		gin.H{
+			"code":    app_errors.InternalServerErr.Name,
+			"message": err.Error(),
+		},
+	)
 }
